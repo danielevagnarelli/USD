@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    """
+    Umbra Spire - Necromancer Tower
+    Project root layer.
+
+    All other layers in this project should reference this file as a sublayer
+    so that stage metadata is inherited consistently across the entire scene.
+
+    Usage in any .usda file:
+        subLayers = [
+            @../../assembly/project_root.usda@
+        ]
+    """
+
+    upAxis = "Y"
+    metersPerUnit = 0.01
+
+    customLayerData = {
+        string project     = "Umbra Spire"
+        string author      = "Daniele Vagnarelli"
+        string version     = "0.1.0"
+        string status      = "in_progress"
+    }
+)
