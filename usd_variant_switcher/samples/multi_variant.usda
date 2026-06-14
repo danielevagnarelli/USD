@@ -1,0 +1,66 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Sphere "Ball" (
+        variants = {
+            string Color = "blue"
+            string Detail = "high"
+        }
+        prepend variantSets = ["Color", "Detail"]
+    )
+    {
+        double3 xformOp:translate = (-3, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        variantSet "Color" = {
+            "blue" {
+                color3f[] primvars:displayColor = [(0.1, 0.1, 0.9)]
+
+            }
+            "green" {
+                color3f[] primvars:displayColor = [(0.1, 0.9, 0.1)]
+
+            }
+            "red" {
+                color3f[] primvars:displayColor = [(0.9, 0.1, 0.1)]
+
+            }
+        }
+        variantSet "Detail" = {
+            "high" {
+                double radius = 1.5
+
+            }
+            "low" {
+                double radius = 1
+
+            }
+        }
+    }
+
+    def Cube "Box" (
+        variants = {
+            string Size = "big"
+        }
+        prepend variantSets = "Size"
+    )
+    {
+        double3 xformOp:translate = (3, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        variantSet "Size" = {
+            "big" {
+                double size = 3
+
+            }
+            "small" {
+                double size = 1
+
+            }
+        }
+    }
+}
+
